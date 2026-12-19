@@ -80,11 +80,25 @@ Block groups to station catchments: We snap each block group's population-weight
 
 The walk catchments hold 230,966 residents and the drive catchments 1,079,658. Most of the area shown is in Alameda and Contra Costa counties. In the top right corner, click between walking and driving to the BART station, as well as between demographic variables. Click on a block group to further inspect it, then click out to return to the larger map.
 
+### Regional Employment Flow Patterns
+
+Regional employment flows are concentrated around downtown San Francisco and downtown Oakland. Even stations located near the edges of the BART network, such as Berryessa, Antioch, Dublin/Pleasanton, and Millbrae, have substantial employment flows associated with San Francisco.
+
+The central East Bay exhibits a different pattern, with stronger employment connections to downtown Oakland. Reverse commute flows generally reinforce these geographic patterns.
+
+These findings highlight BART's potential importance in connecting residential communities to regional employment centers. However, the LODES data represent employment connections rather than observed BART trips. Further research incorporating commuter transportation modes would help determine how many of these workers depend on BART.
+
 ## Visualization 2: 45-Minute Employment Accessibility by BART Station
 
 <iframe src="visualizations/maps/station_job_access_by_cutoff.html" width="100%" height="650" style="border: 1px solid #ddd; border-radius: 8px;" title="45-Minute Station Job Accessibility Map"></iframe>
 
 Accessible jobs before and after the cuts, for stations with a before-and-after result (36 walking, 48 driving; 46 driving at 30 minutes). In the top right corner, click between walking and driving to the BART station, as well as inspect the three time cut-offs (30 min, 45 min, and 60 min).
+
+Employment accessibility losses are generally lowest near major regional employment centers, particularly downtown San Francisco and downtown Oakland. The geographic distribution of accessibility losses changes considerably depending on the selected travel-time threshold.
+
+At the 30-minute threshold, substantial losses are observed along the Peninsula. At 45 minutes, the areas surrounding Berkeley, Lafayette, San Leandro, and Castro Valley experience considerable losses. At 60 minutes, the highest losses shift toward Richmond, Pittsburg, Fremont, and the Tri-Valley region.
+
+This spatial pattern suggests that distance from major employment centers may partially explain the distribution of accessibility losses. However, distance alone does not account for differences in service frequency, transfer requirements, and network connectivity. Further analysis could examine the relative importance of these factors.
 
 ## Walk and Drive Cut-offs By Time
 
@@ -100,6 +114,10 @@ Accessible jobs before and after the cuts, for stations with a before-and-after 
 | Drive | 60 min | 92,638 | 84,015 | 8,623 | 9.3% |
 
 At 45 minutes, riders who walk to BART will lose 11.3% of accessible jobs and riders who drive will lose 14.9%, as shown in Figure 1 above. The loss is smaller at a 60-minute cutoff (6.1% and 9.3%) and larger at 30 minutes (15.2% and 21.5%). This is what we would expect if the longer wait pushes trips just over the line, where a longer cutoff leaves more slack to absorb it. These findings suggest that commuters with stricter travel-time constraints may be particularly vulnerable to frequency reductions. The larger proportional losses at shorter travel-time thresholds demonstrate how additional waiting time can substantially reduce the number of employment opportunities reachable within a fixed time budget. However, our analysis cannot determine whether commuters would accept longer journeys or whether their work schedules allow such flexibility. A follow-up question is whether workers with fixed shift schedules experience greater accessibility losses than workers with flexible schedules.
+
+Several stations have no modeled accessible employment connections under the walking-access scenario. This may reflect surrounding land-use patterns, limited pedestrian connectivity, and the spatial distribution of residential populations. In particular, some population-weighted census block group centroids do not intersect the reachable pedestrian networks of these stations.
+
+These results do not necessarily indicate that no residents can walk to these stations. Rather, they reflect limitations associated with our catchment definition and centroid-based spatial assignment methodology.
 
 **Figure 2.** Share of accessible jobs lost by income group of the station catchment (walking and driving)
 
@@ -125,6 +143,11 @@ Following our null hypothesis, we find no clear link between a station's job los
 ![Share of accessible jobs lost by income group of the station catchment, walking and driving](visualizations/chart_loss_vs_income.png)
 
 Figure 4 further shows the lack of significant correlation between median household income in catchment areas and share of reachable jobs lost after the service cuts, for both walking and driving. Though our analysis is thorough, with only a few dozen stations we also cannot rule out association between income level and losses from proposed BART service cuts. Because these are catchment-level figures, they say nothing about the people riding BART from any one block group. The income measure averages block-group medians weighted by population, which is not a true median, and leaves out the block groups with suppressed income.
+
+The substantial variation in employment accessibility losses across station catchments makes consistent relationships with demographic characteristics difficult to identify. Some catchments lose nearly all modeled accessible employment connections, while others experience minimal losses. This variation suggests that transportation network characteristics and proximity to employment centers may help explain accessibility losses beyond demographic composition alone. Additionally, the limited size of station catchments and the relatively small number of station-level observations reduce our ability to identify statistically significant relationships.
+Future research could investigate these relationships using a larger number of geographic observations and additional variables describing transportation availability and dependence.
+
+A notable exception is the negative association between the proportion of zero-vehicle households and employment accessibility losses. This relationship may reflect the greater urban density and proximity to employment centers of neighborhoods with lower vehicle ownership.However, this association should not be interpreted causally. Households without vehicles may remain particularly vulnerable to service reductions because they have fewer transportation alternatives, even if their station catchments experience smaller modeled accessibility losses.
 
 ## Adding Station Closures
 
