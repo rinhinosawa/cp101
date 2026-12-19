@@ -163,14 +163,11 @@ We do not find that the losses are concentrated in low-income communities. Stati
 
 Catchment figures describe who lives near a station, not who rides it, so they cannot support conclusions about individual riders. Results depend on our block-group units, half-mile walkshed and 15-minute drive-shed (the MAUP). Only 37 of 49 stations have any block group within a half-mile walk, so our walking results say nothing about suburban end of line stations such as Antioch, Pittsburg/Bay Point, Fremont and Walnut Creek. Millbrae is excluded from totals because it has no routable result after the cut, which if anything understates the loss. Accessibility is binary, waits are modeled as half the headway, and the job data is from 2023 and excludes the self-employed. We model the headway cuts on the Yellow, Orange and Blue lines and the removal of Red and Green from routing, and do not claim causal effects.
 
-Policy implications
-If the system must reduce service, these results suggest:
+**Policy implications.** If the system must reduce service, these results suggest:
 
-- Prioritize and protect the high loss corridors. Since a few catchments account for most of the loss, restoring frequency or timed connections on the Berkeley/El Cerrito corridor and the Contra Costa and East Bay stations with the highest losses would recover more access per dollar than reversing the cuts system-wide.
+- **Protect the high-loss corridors first.** Because a few catchments account for most of the loss, restoring frequency or timed connections on the Berkeley/El Cerrito corridor and the Contra Costa and East Bay stations with the highest losses could recover more access than reversing the cuts system-wide.
+- **Treat driving access separately.** Drivers lose more than walkers at every cutoff, and closures widen the gap (driving loss rises from 14.9% to 19.9%, walking from 11.3% to 13.5%). Stations with high driving losses, such as Lafayette and Castro Valley, may need feeder service or timed transfers alongside any headway fix.
+- **Don't use income alone to target mitigation.** Because losses do not track income, a demographic-only screen would miss several of the highest-loss stations. Use job loss and affected population together, and track demographic outcomes after implementation.
+- **Collect rider-level data before finalizing.** BART ridership by origin, income and vehicle access would show who these losses actually reach.
 
-- Treat driving access separately. Drivers lose more than walkers at every cutoff, so park and ride stations (Lafayette, Castro Valley, San Leandro) may need feeder service or timed transfers alongside any headway fix.
-
-- Don't use income alone to target mitigation. Because losses do not track income, a demographic only screen would miss several of the highest-loss stations. Use job loss and affected population together, and track demographic outcomes after implementation.
-
-- Collect rider level data before finalizing. BART ridership by origin, income and vehicle access would show who the stations' losses realistically reach.
-
+**Open questions.** Which of the lost jobs are low-wage, and who holds them? Do riders at the highest-loss stations have workable alternatives to BART? Would a distance-decay measure change which stations look most affected? Does the income pattern hold in the closure scenario?
