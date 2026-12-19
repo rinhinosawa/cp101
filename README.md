@@ -66,7 +66,7 @@ Block groups to station catchments: We snap each block group's population-weight
 
 **Accessibility:** We use r5py with BART GTFS to compute station-to-station travel times for a Tuesday morning departure window (7:30 to 8:30 am, with at most 5 minutes of walking at each end). A commute link is the number of workers (LODES OD, all jobs, 2023) living in one block group and working in another. A link is accessible when the home block group's station and the workplace block group's station are connected within the cutoff. Workplaces are always assigned through the walk catchment. We compute this for the baseline timetable and again after the cut, at cutoffs of 30, 45 and 60 minutes. We use 45 minutes as the main result and the other two as a sensitivity check.
 
-**Modeling the cut:** BART's GTFS lists each departure separately, so we could not simply edit a headway, and instead we raised the expected wait to match a train every 30 minutes on the three lines and removed the Red and Green lines from routing. The alternative, rewriting the timetable itself, was not feasible with this data.
+**Modeling the cut:** BART's GTFS lists each departure separately, so we could not simply edit a headway, and instead we raised the expected wait to match a train every 30 minutes on the three lines and removed the Red and Green lines from routing. The alternative, rewriting the timetable itself, was not feasible with this data. As a second scenario, we also model BART's Phase 1 closures of the lowest-ridership stations (Castro Valley, North Concord/Martinez, Orinda, Pittsburg Center, San Bruno, South Hayward, South San Francisco, Warm Springs/South Fremont, West Dublin/Pleasanton, and OAK, which is not in our station geometry). Closed stations are removed from routing, and their block groups are reassigned to the nearest open station. Both scenarios use the same baseline commutes, so the results are directly comparable.
 
 **Validation:** The code asserts that each block group has a single assigned station and that joins are many-to-one. We checked that results move in the expected direction as the cutoff changes. 
 
@@ -123,6 +123,21 @@ Following our null hypothesis, we find no clear link between a station's job los
 ![Share of accessible jobs lost by income group of the station catchment, walking and driving](visualizations/chart_loss_vs_income.png)
 
 Figure 4 further shows the lack of significant correlation between median household income in catchment areas and share of reachable jobs lost after the service cuts, for both walking and driving. Though our analysis is thorough, with only a few dozen stations we also cannot rule out association between income level and losses from proposed BART service cuts. Because these are catchment-level figures, they say nothing about the people riding BART from any one block group. The income measure averages block-group medians weighted by population, which is not a true median, and leaves out the block groups with suppressed income.
+
+## Adding Station Closures
+
+<iframe src="visualizations/maps/station_job_access_scenario1.html" width="100%" height="650" style="border: 1px solid #ddd; border-radius: 8px;" title="Station job access with Phase 1 closures"></iframe>
+
+**Figure 5.** Accessible jobs within 45 minutes before and after the service cuts, with and without Phase 1 station closures. Closed stations are shown as unavailable. Source: LEHD LODES 2023, BART GTFS.
+
+| Scenario | Mode | Jobs before | Jobs after | Share lost |
+|---|---|---|---|---|
+| Headway cuts only | Walk | 25,752 | 22,848 | 11.3% |
+| Headway cuts + Phase 1 closures | Walk | 25,752 | 22,274 | 13.5% |
+| Headway cuts only | Drive | 86,181 | 73,316 | 14.9% |
+| Headway cuts + Phase 1 closures | Drive | 86,181 | 68,989 | 19.9% |
+
+Adding the Phase 1 closures raises the share of accessible jobs lost from 11.3% to 13.5% for walking and from 14.9% to 19.9% for driving.
 
 ## Limitations
 
