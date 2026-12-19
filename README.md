@@ -11,13 +11,13 @@ BART is widely utilized as a commuter service, providing critical access to job 
 
 **Research question:** How will BART's planned 2027 frequency reductions, 30-minute headways on the Yellow, Blue, and Orange lines affect employment accessibility for Bay Area residents? Are the resulting employment accessibility losses disproportionately concentrated in lower-income, Black, or Hispanic communities? 
 
-**Scale:** To analyze this question, we narrowed our scope to residents within a half-mile walk or 15-minute drive of a VART station in the five BART counties. We aggregated to census block groups, so our results describe catchment areas and not individual observations. Separating catchment areas differently or using tract level data instead of block groups, would change how stations are affected (this Modifiable Areal Unit Problem is elaborated on in our limitations).  
+**Scale:** To analyze this question, we narrowed our scope to residents within a half-mile walk or 15-minute drive of a BART station in the five BART counties. We aggregated to census block groups, so our results describe catchment areas and not individual observations. Separating catchment areas differently or using tract level data instead of block groups, would change how stations are affected (this Modifiable Areal Unit Problem is elaborated on in our limitations).  
 
 ## Data
 
 | Source | Used for |
 |---|---|
-| LEHD LODES 2023 Workplace and Origin-destiation (WAC and OD) | Jobs by workplace tract and block group, low-wage jobs (earnings under $1,250 a month), home to work commute links separated by block group |
+| LEHD LODES 2023 Workplace and Origin-destination (WAC and OD) | Jobs by workplace tract and block group, low-wage jobs (earnings under $1,250 a month), home to work commute links separated by block group |
 | Census TIGER/Line 2023 | Tract and block group boundaries for Alameda, Contra Costa, San Francisco, San Mateo, and Santa Clara counties |
 | American Community Survey | Block group population, race and ethnicity, median household income |
 | BART GTFS and station locations | Station points, train times, headways |
