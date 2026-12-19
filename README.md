@@ -205,3 +205,14 @@ Catchment figures describe who lives near a station, not who rides it, so they c
 - **Collect rider-level data before finalizing.** BART ridership by origin, income and vehicle access would show who these losses actually reach.
 
 **Open questions.** Which of the lost jobs are low-wage, and who holds them? Do riders at the highest-loss stations have workable alternatives to BART? Would a distance-decay measure change which stations look most affected? Does the income pattern hold in the closure scenario?
+
+## AI Disclosure
+
+We used Claude (Anthropic) and ChatGPT (OpenAI) to assist with some data cleaning, building reproducible code, and setting up our GitHub Pages site. We reviewed and tested all output.
+
+References
+Hand, D. J. (2020). Dark Data: Why What You Don't Know Matters. Princeton University Press.
+U.S. Census Bureau. LEHD Origin-Destination Employment Statistics (LODES).
+U.S. Census Bureau. TIGER/Line Shapefiles, 2023. American Community Survey 5-Year Estimates, 2023.
+BART. General Transit Feed Specification data and 2027 Alternative Service Plan, https://www.bart.gov/sites/default/files/2026-02/FY27%20Alternative%20Service%20Plan_Resolution%20-%20Attachment%201.pdf.
+Measure RTM, https://www.regionaltransitmeasure.com/.
