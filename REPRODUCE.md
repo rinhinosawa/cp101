@@ -7,19 +7,23 @@ We estimate how many jobs people can reach by BART before and after the planned 
 
 ```
 analysis/
-  data_download.py   downloads raw data into data/raw
-  pipeline.py        cleaning, spatial joins and catchment jobs (midterm)
+  data_download.py   downloads the raw data into data/raw
+  pipeline.py        midterm cleaning, spatial joins and catchment jobs (250 / 500 / 1000 m)
+  make_charts.py     draws the ranked bar chart of station job losses
 notebooks/
-  data_processing.ipynb                midterm catchment pipeline
-  data_exploration_processing_2.ipynb  full accessibility analysis (routing, before/after cuts)
-  visualizations.ipynb                 builds the interactive maps
+  data_exploration_processing_final.ipynb  full pipeline: catchments, routing, service-cut scenarios
+  visualizations_final.ipynb               accessibility results, maps, regression figures
+  data_processing.ipynb                    midterm catchment analysis
 data/raw/            downloaded inputs (not committed)
-data/processed/      outputs written by the notebooks
-visualizations/      static charts, plus maps/ with the HTML maps shown on the site
-station_access_scenarios.csv, station_scenarios_with_demographics.csv,
-catchment_block_groups.geojson, summary.json   result tables quoted in the README
+data/processed/      outputs written by the notebooks (not committed, except the midterm files)
+visualizations/      charts, figures/ (regression scatter plots) and maps/ (the HTML maps on the site)
+docs/                midterm report
 README.md            the web page (GitHub Pages renders it)
 ```
+
+The older versions of the two notebooks (`data_exploration_processing_2.ipynb` and `visualizations.ipynb`) are kept for reference only. Use the `_final` notebooks.
+
+Functions live in two places: the midterm functions are in `analysis/pipeline.py`, and the functions for the full analysis are defined in clearly labelled sections of the two `_final` notebooks (for example `assign_block_groups_to_catchment`, `route_all_pairs`, `calculate_od_accessibility`, `create_station_accessibility_map`).
 
 ## Setup
 
@@ -42,24 +46,25 @@ README.md            the web page (GitHub Pages renders it)
 Run from the repo root, in this order:
 
 1. `python analysis/data_download.py` downloads TIGER tracts and block groups, LODES, the block group population centroids, BART GTFS and the Northern California OpenStreetMap extract (a large file; allow several minutes).
-2. Run `notebooks/data_exploration_processing_2.ipynb` with Restart & Run All. It downloads ACS data with your Census key, builds the walk and drive networks, routes with r5py, and writes the intermediate files in `data/processed/`.
-3. Run `notebooks/visualizations.ipynb` with Restart & Run All. It reads `data/processed/` and writes the maps to `visualizations/maps/`.
+2. Run `notebooks/data_exploration_processing_final.ipynb` with Restart & Run All. It downloads ACS data with your Census key, builds the walk and drive networks, routes with r5py, and writes its outputs to `data/processed/`. This step is slow because of the routing.
+3. Run `notebooks/visualizations_final.ipynb` with Restart & Run All. It reads `data/processed/` and writes the maps to `visualizations/maps/` and the regression figures to `visualizations/figures/`.
+4. `python analysis/make_charts.py` reads the station results out of `visualizations/maps/station_job_access_by_cutoff.html` and writes `visualizations/chart_top_station_losses.png`.
 
-`notebooks/data_processing.ipynb` and `analysis/pipeline.py` are the midterm catchment analysis (250, 500 and 1,000 m circles). They are not needed for the maps.
+`data/processed/` is gitignored, so step 2 must run before step 3.
 
-Step 2 is slow (routing). `data/processed/` is gitignored, so you need to run it before step 3.
+`notebooks/data_processing.ipynb` and `analysis/pipeline.py` are the midterm catchment analysis (250, 500 and 1,000 m circles). They are not needed for the final maps and figures.
 
 ## Maps
 
 | File | What it shows |
 |---|---|
 | `visualizations/maps/bart_catchments_demographics.html` | Block group demographics in each station catchment |
+| `visualizations/maps/bart_job_flows.html` | Home-to-work commute flows between block groups |
 | `visualizations/maps/station_job_access_by_cutoff.html` | Jobs reachable from each station before and after the cuts, by travel time cutoff |
+| `visualizations/maps/station_job_access_scenario1.html` | The same with the Phase 1 station closures added |
 
 Each is one HTML file that works when opened directly or embedded in the site.
 
-## Result tables in the repo root
+## Notes on the results
 
-`station_access_scenarios.csv` (jobs reachable per station, before and after the cuts, walking and driving), `station_scenarios_with_demographics.csv` (the same with catchment demographics), `catchment_block_groups.geojson` and `summary.json` (the numbers quoted in the README).
-
-Millbrae has no post-cut routing result. The notebook fills missing values with 0, so it would show as zero jobs lost; in the saved CSV that row is blank and the `note` column says so. Stations with no jobs reachable before the cuts have a blank percentage.
+Millbrae has no post-cut routing result. It is left out of the before-and-after totals instead of being counted as zero jobs lost. Stations with no jobs reachable by walking before the cuts have no percentage change.
