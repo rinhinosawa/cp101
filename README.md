@@ -141,4 +141,21 @@ The Modifiable Areal Unit Problem describes.
 Our analysis was conducted primarily at the census block group level, which was the smallest geographic unit at which we could access LODES and ACS data to conduct our analysis. We attempted to minimize the issue of low granularity by using population-weighted centroids as the basis for our block group station assignment, but this does not represent the actual distribution of people within these block groups, or whether jobs and people are distributed differently within them. By looking at the catchment networks, it is clear that some areas that would be accessible by walking to stations are defined as outside their catchment areas, as a result of their population-weighted centroids snapping onto nodes outside the reachable station network.
 #
 
+### Conclusion
+Job accessibility falls under the service cuts, but the degree of loss varies widely by cutoff and by station. At our 45-minute headline cutoff, riders who walk to BART lose 11.3% of accessible jobs (25,752 to 22,848) and riders who drive lose 14.9% (86,181 to 73,316). The loss is larger at 30 minutes (15.2% walking, 21.5% driving) and smaller at 60 minutes (6.1% and 9.3%), which is what we would expect if longer waits push trips just past a fixed cutoff. The losses are concentrated: 10 of 36 walk catchments and 15 of 48 drive catchments lose half or more of their accessible jobs, and the five largest losses account for 61% of the walking total and 50% of the driving total. The largest walking losses are at Ashby, El Cerrito Plaza, North Berkeley and Downtown Berkeley. Driving adds San Leandro, Lafayette and Castro Valley. By contrast, downtown Oakland stations and MacArthur lose under 1%.
+
+We do not find that the losses are concentrated in low-income communities. Station-level job loss shows no significant correlation with catchment median income, and Figure 3 shows no monotonic pattern across income quartiles. The second lowest quarter loses the most (23.7% walking, 27.1% driving), while the lowest quarter loses 9.2% and 5.6%. Correlations with the share of Black and Hispanic residents are also weak. Considering 36 and 48 stations, however, we cannot rule out a modest association. Our result is the absence of clear evidence of a pattern, not necessarily evidence of equity.
+
+Catchment figures describe who lives near a station, not who rides it, so they cannot support conclusions about individual riders. Results depend on our block-group units, half-mile walkshed and 15-minute drive-shed (the MAUP). Only 37 of 49 stations have any block group within a half-mile walk, so our walking results say nothing about suburban end of line stations such as Antioch, Pittsburg/Bay Point, Fremont and Walnut Creek. Millbrae is excluded from totals because it has no routable result after the cut, which if anything understates the loss. Accessibility is binary, waits are modeled as half the headway, and the job data is from 2023 and excludes the self-employed. We model the headway cuts on the Yellow, Orange and Blue lines and the removal of Red and Green from routing, and do not claim causal effects.
+
+Policy implications
+If the system must reduce service, these results suggest:
+
+-Prioritize and protect the high loss corridors. Since a few catchments account for most of the loss, restoring frequency or timed connections on the Berkeley/El Cerrito corridor and the Contra Costa and East Bay stations with the highest losses would recover more access per dollar than reversing the cuts system-wide.
+
+-Treat driving access separately. Drivers lose more than walkers at every cutoff, so park and ride stations (Lafayette, Castro Valley, San Leandro) may need feeder service or timed transfers alongside any headway fix.
+
+-Don't use income alone to target mitigation. Because losses do not track income, a demographic only screen would miss several of the highest-loss stations. Use job loss and affected population together, and track demographic outcomes after implementation.
+
+-Collect rider level data before finalizing. BART ridership by origin, income and vehicle access would show who the stations' losses realistically reach.
 
