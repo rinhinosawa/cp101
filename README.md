@@ -166,11 +166,11 @@ Catchment figures describe who lives near a station, not who rides it, so they c
 Policy implications
 If the system must reduce service, these results suggest:
 
--Prioritize and protect the high loss corridors. Since a few catchments account for most of the loss, restoring frequency or timed connections on the Berkeley/El Cerrito corridor and the Contra Costa and East Bay stations with the highest losses would recover more access per dollar than reversing the cuts system-wide.
+- Prioritize and protect the high loss corridors. Since a few catchments account for most of the loss, restoring frequency or timed connections on the Berkeley/El Cerrito corridor and the Contra Costa and East Bay stations with the highest losses would recover more access per dollar than reversing the cuts system-wide.
 
--Treat driving access separately. Drivers lose more than walkers at every cutoff, so park and ride stations (Lafayette, Castro Valley, San Leandro) may need feeder service or timed transfers alongside any headway fix.
+- Treat driving access separately. Drivers lose more than walkers at every cutoff, so park and ride stations (Lafayette, Castro Valley, San Leandro) may need feeder service or timed transfers alongside any headway fix.
 
--Don't use income alone to target mitigation. Because losses do not track income, a demographic only screen would miss several of the highest-loss stations. Use job loss and affected population together, and track demographic outcomes after implementation.
+- Don't use income alone to target mitigation. Because losses do not track income, a demographic only screen would miss several of the highest-loss stations. Use job loss and affected population together, and track demographic outcomes after implementation.
 
--Collect rider level data before finalizing. BART ridership by origin, income and vehicle access would show who the stations' losses realistically reach.
+- Collect rider level data before finalizing. BART ridership by origin, income and vehicle access would show who the stations' losses realistically reach.
 
