@@ -58,8 +58,7 @@ Of the 49 stations considered in the catchment analysis, 12 (24.5%) had no quali
 | Add LODES blocks up to tracts | 39,265 | 1,441 | We join jobs to tracts |
 | Keep block groups in the five counties | 25,607 | 4,196 | Same study area |
 | Drop block groups with no land | 4,196 | 4,191 | Water-only block groups have no jobs |
-| Keep LODES OD pairs with both ends in these block groups | ___ | ___ | The routing needs both ends inside the study area |
-| Remove OD pairs within one block group or one station | ___ | ___ | These trips do not use BART |
+After the block group steps, we keep only LODES commute pairs (OD) with both home and workplace in the study block groups, and drop pairs within a single block group or station, because those trips do not use BART. These filters are in `notebooks/data_exploration_processing_final.ipynb`.
 
 **Projection:** All distance work uses EPSG:26910, NAD83 / UTM Zone 10N. It is measured in meters and covers the whole Bay Area in one zone with little distortion, so snapping distances and areas are accurate. We did not use a state-wide equal-area projection (EPSG:3310) because we need accurate distances more than areas.
 
