@@ -80,11 +80,12 @@ Pearson correlation was selected to measure the strength and direction of linear
 
 ## Visualization 1: BART Catchments 
 
-<iframe src="visualizations/maps/bart_catchments_demographics.html" width="100%" height="650" style="border: 1px solid #ddd; border-radius: 8px;" title="45-Minute Station Job Accessibility Map"></iframe>
+<iframe src="visualizations/maps/bart_catchments_demographics.html" width="100%" height="650" style="border: 1px solid #ddd; border-radius: 8px;" title="BART station catchments and block group demographics"></iframe>
 
 The walk catchments hold 230,966 residents and the drive catchments 1,079,658. Most of the area shown is in Alameda and Contra Costa counties. In the top right corner, click between walking and driving to the BART station, as well as between demographic variables. Click on a block group to further inspect it, then click out to return to the larger map.
 
 ### Regional Employment Flow Patterns
+<iframe src="visualizations/maps/bart_job_flows.html" width="100%" height="650" style="border: 1px solid #ddd; border-radius: 8px;" title="Home-to-work commute flows between block groups"></iframe>
 
 Regional employment flows are concentrated around downtown San Francisco and downtown Oakland. Even stations located near the edges of the BART network, such as Berryessa, Antioch, Dublin/Pleasanton, and Millbrae, have substantial employment flows associated with San Francisco.
 
@@ -131,7 +132,7 @@ We also observe that the losses are concentrated in 10 of the 36 catchments and 
 
 ## Job Accessibility and Income Levels
 
-**Figure 3.** Percentage of accessible employment connections lost at the 45-minute threshold, grouped into income quartiles based on the population-weighted average of census block group median household incomes within each station catchment.
+**Table 1.** Percentage of accessible employment connections lost at the 45-minute threshold, grouped into income quartiles based on the population-weighted average of census block group median household incomes within each station catchment.
 
 | Income group | Walk: share lost | Drive: share lost |
 |---|---|---|
@@ -140,13 +141,14 @@ We also observe that the losses are concentrated in 10 of the 36 catchments and 
 | Third quarter | 6.3% | 18.9% |
 | Highest quarter | 17.9% | 5.5% |
 
-Following our null hypothesis, we find no clear link between a station's job loss and its catchment demographics based on our analysis. Across 36 walk and 48 drive catchments, the correlation between share lost and catchment income is not significant for driving or walking; With the share of Black residents correlation is -0.10 and -0.11 and  -0.17 and 0.03 with the share of Hispanic residents. Figure 3 shows that neither the lowest nor the highest income catchments lose the most, and instead we find that the second quarter loses the most. Based on this evidence we conclude that losses are not concentrated in low income communities. The absence of a clear linear relationship between catchment income and accessibility loss does not necessarily indicate an equitable distribution of impacts. Lower-income households may experience greater economic consequences from an equivalent reduction in employment accessibility because they may have fewer transportation alternatives. Furthermore, catchment-level demographic characteristics do not necessarily reflect the characteristics of actual BART commuters. Inferring individual-level impacts directly from these aggregate relationships would constitute an ecological fallacy. Additional rider-level data would be necessary to determine whether disadvantaged individuals are disproportionately affected.
+Following our null hypothesis, we find no clear link between a station's job loss and its catchment demographics based on our analysis. Across 36 walk and 48 drive catchments, the correlation between share lost and catchment income is not significant for driving or walking; The correlation between share lost and share of Black residents is -0.10 walking and -0.11 driving, and with share of Hispanic residents it is -0.17 walking and 0.03 driving. Table 1 shows that neither the lowest nor the highest income catchments lose the most, and instead we find that the second quarter loses the most. Based on this evidence we conclude that losses are not concentrated in low income communities. The absence of a clear linear relationship between catchment income and accessibility loss does not necessarily indicate an equitable distribution of impacts. Lower-income households may experience greater economic consequences from an equivalent reduction in employment accessibility because they may have fewer transportation alternatives. Furthermore, catchment-level demographic characteristics do not necessarily reflect the characteristics of actual BART commuters. Inferring individual-level impacts directly from these aggregate relationships would constitute an ecological fallacy. Additional rider-level data would be necessary to determine whether disadvantaged individuals are disproportionately affected.
 
-**Figure 4.** Share of accessible jobs lost by income group of the station catchment (walking and driving)
+**Figure 4.** Share of accessible jobs lost at the 45-minute cutoff against the median household income, poverty rate and share of zero-vehicle households of each station catchment, for walking (left) and driving (right). Each dot is a station catchment; the line is a population-weighted fit with a 95% confidence band. Sources: LEHD LODES 2023, ACS 2023 5-year estimates, BART GTFS. Our calculations.
 
-![Share of accessible jobs lost by income group of the station catchment, walking and driving](visualizations/chart_loss_vs_income.png)
+![Scatter plots of percent of accessible jobs lost against catchment median income, poverty rate and zero-vehicle households, for walking and driving](visualizations/figures/job_loss_scatter_economic.png)
 
 Figure 4 further shows the lack of significant correlation between median household income in catchment areas and share of reachable jobs lost after the service cuts, for both walking and driving. Though our analysis is thorough, with only a few dozen stations we also cannot rule out association between income level and losses from proposed BART service cuts. Because these are catchment-level figures, they say nothing about the people riding BART from any one block group. The income measure averages block-group medians weighted by population, which is not a true median, and leaves out the block groups with suppressed income.
+In the bottom row, catchments with more zero-vehicle households lose less on average (about 1.8 percentage points less per 5 points of zero-vehicle share walking, and 2.9 driving), and the confidence bands for those slopes do not include zero.
 
 The substantial variation in employment accessibility losses across station catchments makes consistent relationships with demographic characteristics difficult to identify. Some catchments lose nearly all modeled accessible employment connections, while others experience minimal losses. This variation suggests that transportation network characteristics and proximity to employment centers may help explain accessibility losses beyond demographic composition alone. Additionally, the limited size of station catchments and the relatively small number of station-level observations reduce our ability to identify statistically significant relationships.
 Future research could investigate these relationships using a larger number of geographic observations and additional variables describing transportation availability and dependence.
@@ -188,9 +190,32 @@ Our analysis was conducted primarily at the census block group level, which was 
 The analysis uses 2023 employment and demographic data to evaluate a hypothetical 2027 service reduction scenario. Changes in housing development, employment distribution, population demographics, and remote work between these years could influence future transportation demand and accessibility. Holding these variables constant allows for a consistent comparison between service scenarios, but the results should not be interpreted as precise forecasts of employment accessibility in 2027.
 
 ## Reproducing This Analysis
-See [REPRODUCE.md](REPRODUCE.md) for setup. In short: `pip install -r requirements.txt`, `python analysis/data_download.py`, then run the notebooks in `notebooks/` in order. Raw data is not committed; `data_download.py` fetches it.
 
-### Conclusion
+Everything is in this repository. Raw data is not committed because the files are large; `analysis/data_download.py` fetches it from the original sources. A longer version of these steps is in [REPRODUCE.md](REPRODUCE.md).
+
+**How the repository is organized**
+
+- `analysis/` holds the Python modules: `data_download.py` (downloads the raw data), `pipeline.py` (the midterm cleaning and catchment functions) and `make_charts.py` (the ranked bar chart in Figure 2).
+- `notebooks/` holds the full analysis. `data_exploration_processing_final.ipynb` runs the pipeline (catchments, routing and the service-cut scenarios) and `visualizations_final.ipynb` produces the results, maps and regression figures.
+- `visualizations/` holds the charts, the regression figures and the interactive HTML maps shown on this page.
+- Functions for the full analysis are defined in clearly labelled sections of the two notebooks, for example `assign_block_groups_to_catchment`, `route_all_pairs` and `calculate_od_accessibility`.
+
+**Setup**
+
+1. Install Python 3.12 and a Java runtime (version 21 or newer), which r5py needs for routing.
+2. Create an environment and install the packages with pinned versions: `python -m venv .venv`, activate it, then `pip install -r requirements.txt`.
+3. Copy `env.example` to `.env` and add a free Census API key (`CENSUS_API_KEY`) and a basemap key (`CARTO_DB_API_KEY`).
+
+**Run, from the repository root, in this order**
+
+1. `python analysis/data_download.py` downloads the Census, LODES, BART and OpenStreetMap data into `data/raw/`. The OpenStreetMap file is large, so allow several minutes.
+2. Run `notebooks/data_exploration_processing_final.ipynb` with Restart & Run All. This step is slow because of the routing.
+3. Run `notebooks/visualizations_final.ipynb` with Restart & Run All. It writes the maps and figures to `visualizations/`.
+4. `python analysis/make_charts.py` redraws the bar chart from the station results.
+
+**Where the data comes from:** LEHD LODES 2023 and Census TIGER/Line 2023 (census.gov), ACS 5-year estimates (Census API), BART GTFS (bart.gov) and OpenStreetMap (Geofabrik). The data table above lists what each source is used for.
+
+## Conclusion
 Job accessibility falls under the service cuts, but the degree of loss varies widely by cutoff and by station. At our 45-minute headline cutoff, riders who walk to BART lose 11.3% of accessible jobs (25,752 to 22,848) and riders who drive lose 14.9% (86,181 to 73,316). The loss is larger at 30 minutes (15.2% walking, 21.5% driving) and smaller at 60 minutes (6.1% and 9.3%), which is what we would expect if longer waits push trips just past a fixed cutoff. The losses are concentrated: 10 of 36 walk catchments and 15 of 48 drive catchments lose half or more of their accessible jobs, and the five largest losses account for 61% of the walking total and 50% of the driving total. The largest walking losses are at Ashby, El Cerrito Plaza, North Berkeley and Downtown Berkeley. Driving adds San Leandro, Lafayette and Castro Valley. By contrast, downtown Oakland stations and MacArthur lose under 1%. Adding the Phase 1 station closures raises the loss to 13.5% for walking and 19.9% for driving, so closures add to the losses, particularly for riders who drive.
 
 Based on these results, we find no clear evidence that modeled employment accessibility losses are disproportionately concentrated in lower-income station catchments. Station-level job loss shows no significant correlation with catchment median income, and Figure 3 shows no monotonic pattern across income quartiles. The second lowest quarter loses the most (23.7% walking, 27.1% driving), while the lowest quarter loses 9.2% and 5.6%. Correlations with the share of Black and Hispanic residents are also weak. Considering 36 and 48 stations, however, we cannot rule out a modest association. Our result is the absence of clear evidence of a pattern, not necessarily evidence of equity. 
